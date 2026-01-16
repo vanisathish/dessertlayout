@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <style>
+
+      @import url('https://fonts.googleapis.com/css2?family=Inika:wght@400;700&family=Lobster&family=Poly:ital@0;1&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+body{
+  font-family: ' Inria Sans';
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background:#FFCCCC;
+   
+}
+
+
+/* Menu */
+.menu {
+    display: flex;
+    gap: 30px;
+    font-size:30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #000;
+    font-size: 18px;
+    font-size: 30px
+}
+/* Right section */
+.right-section {
+    display: flex;
+    gap: 20px;
+}
+ /* dropdown menu */
+ /* ===== DROPDOWN ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 45px;
+  left: 0;
+  background: #fff0f0;
+  border: 1.5px solid #7a0c1f;
+  width: 200px;
+  display: none;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 16px;
+  color: #7a0c1f;
+  font-weight: 600;
+}
+
+.dropdown-menu a:hover {
+  background: #ffd3d3;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+   
+/*search-box*/
+
+.search-container {
+  position: relative;
+}
+
+.search-input {
+  padding: 8px 35px 8px 15px;
+  border-radius: 20px;
+  border: 1px solid #800020;
+}
+
+.search-icon {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  cursor: pointer;
+}
+
+.search-dropdown {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #fff;
+  border: 1px solid #800020;
+  border-radius: 8px;
+  padding: 10px;
+  width: 180px;
+  display: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+
+}
+
+.search-dropdown a {
+  display: block;
+  padding: 8px;
+  text-decoration: none;
+  color: #555;
+  border-radius: 5px;
+ 
+}
+
+.search-dropdown a:hover {
+  background: #ffe6e6;
+}
+.icon {
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 16px;
+
+}
+.btn{
+  font-size:20px;
+  border-radius: 20px;
+  border: 1px solid #D72D52;
+} 
+ .login-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 2px solid #7a0026;
+  background: transparent;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* MODAL OVERLAY */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* MODAL BOX */
+.modal-box {
+  background: #fff;
+  width: 380px;
+  padding: 30px;
+  border-radius: 20px;
+  position: relative;
+  animation: popup 0.3s ease;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 22px;
+  cursor: pointer;
+  background: #e83b5e;
+  color: #fff;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 28px;
+}
+
+/* INPUT */
+.modal-input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #eee;
+  margin: 20px 0 10px;
+  font-size: 16px;
+}
+
+/* SWITCH LOGIN */
+.switch-login {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.switch-login a {
+  color: blue;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* OTP BUTTON */
+.otp-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  background: #ffd1d1;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* TERMS */
+.terms {
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+/* ANIMATION */
+@keyframes popup {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .modal-box {
+    width: 90%;
+  }
+}
+
+/* media query*/
+@media (max-width: 992px) {
+  .navbar {
+    padding: 15px 25px;
+  }
+
+  .menu {
+    gap: 20px;
+    font-size: 24px;
+  }
+
+  .menu a {
+    font-size: 22px;
+  }
+
+  .search-box input {
+    width: 180px;
+    padding: 8px 36px 8px 14px;
+    font-size: 13px;
+  }
+
+  .btn {
+    font-size: 18px;
+    padding: 6px 14px;
+  }
+}
+
+
+/* SECTION */
+.desserts-section {
+  padding: 60px 30px;
+}
+
+/* TITLE */
+.section-title {
+  text-align: center;
+  color: #7a0026;
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+/* GRID LAYOUT */
+.desserts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+/* CARD */
+.dessert-card {
+  background: #fdecec;
+  border: 2px solid #000;
+  border-radius: 25px;
+  padding: 20px;
+  text-align: center;
+}
+
+/* IMAGE BOX */
+.img-box {
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+/* BOTH IMAGES */
+.img-box img {
+  width: 100%;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+/* HOVER IMAGE */
+.img-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+/* IMAGE HOVER EFFECT */
+.img-box:hover .img-hover {
+  opacity: 1;
+}
+
+.img-box:hover .img-main {
+  opacity: 0;
+}
+
+/* OPTIONAL ZOOM */
+.img-box:hover img {
+  transform: scale(1.05);
+}
+
+/* TEXT */
+.dessert-card h3 {
+  color: #8b2c45;
+  margin: 20px 0 10px;
+}
+
+.price {
+  font-weight: bold;
+}
+
+/* BUTTON */
+button {
+  margin-top: 15px;
+  background: #e24c6a;
+  color: #fff;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size:20px;
+}
+
+/* =====================
+   TABLET
+===================== */
+@media (max-width: 992px) {
+  .desserts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* =====================
+   MOBILE
+===================== */
+@media (max-width: 576px) {
+  .desserts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-title {
+    font-size: 24px;
+  }
+
+  /* Disable hover image on mobile */
+  .img-hover {
+    display: none;
+  }
+}
+
+/* footer */
+.footer {
+  background: #ffd3d3;
+  position: relative;
+}
+.footer-heading{
+  font-size: 30px;
+  text-align: center;
+  padding:10px;
+  margin:20px;
+   color: #7a001f;
+   text-decoration: underline;
+}
+
+.footer-wave {
+  display: block;
+  width: 100%;
+  height: 120px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+  padding: 60px 80px;
+  color: #7a001f;
+}
+
+.footer-col h3 {
+  margin-bottom: 15px;
+  font-weight: bold;
+}
+
+.footer-col  p {
+   padding:10px;
+   margin :10px;
+}
+
+.socials i {
+  margin-right: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* footer bottom */
+.footer-bottom{
+  background-color: white;
+}
+
+.footer-para{
+  font-size: 25px;
+  text-align: center;
+  margin:10px;
+  padding:10px;
+}
+
+@media (max-width: 768px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 40px 20px;
+  }
+}
+</style>
+</head>
+<body>
+     <!--navbar-->
+     <header class="navbar">
+  <div class="logo"> 
+    <img src="Group 8.png" alt="">
+    <h2>The Dessert House</h2></div>
+
+<!--menu-->
+<div class="menu">
+<a href="aboutus.html">About Us</a>
+
+
+    <div class="dropdown">
+      <a href="#" class="active">Desserts</a>
+      <div class="dropdown-menu">
+        <a href="alldesserts.html">All Desserts</a>
+        <a href="pastry.html">Pastry</a>
+        <a href="browines.html">Brownies</a>
+        <a href="pastry.html">Pastry</a>
+        <a href="tart.html">Tart</a>
+        <a href="teacake.html">Tea Cake</a>
+        <a href="cupcake.html">Cup Cake</a>
+        <a href="jarcake.html">Jar Cake</a>
+        <a href="combo.html">Combos</a>
+      </div>
+    </div>
+
+
+<a href="contact.html">Contact</a>
+</div> 
+
+<!-- Right Section -->
+     <div class="search-container">
+    <input type="text" placeholder="Search" class="search-input">
+    <span class="search-icon" onclick="toggleSearch()">🔍</span>
+
+    <div class="search-dropdown" id="searchDropdown">
+      <a href="brownies.html">Brownies</a>
+      <a href="pastry.html">Pastry</a>
+      <a href="cupcake.html">Cup Cake</a>
+      <a href="tart.html">Tart</a>
+      <a href="teacake.html">Tea Cake</a>
+      <a href="jarcake.html">Jar Cake</a>
+    </div>
+  </div>
+<script>
+  function toggleSearch() {
+  const dropdown = document.getElementById("searchDropdown");
+  dropdown.style.display =
+    dropdown.style.display === "block" ? "none" : "block";
+}
+
+// Optional: close dropdown when clicking outside
+document.addEventListener("click", function (e) {
+  const searchContainer = document.querySelector(".search-container");
+  if (!searchContainer.contains(e.target)) {
+    document.getElementById("searchDropdown").style.display = "none";
+  }
+});
+</script>
+
+
+<!--button section-->        
+<div class="buttons"><button class="login-btn" onclick="openModal()">Log In / Sign Up</button>
+
+<!-- MODAL OVERLAY -->
+<div id="loginModal" class="modal-overlay">
+
+  <!-- MODAL BOX -->
+  <div class="modal-box">
+    <span class="close-btn" onclick="closeModal()">×</span>
+
+    <h2>Login / Sign Up</h2>
+
+    <input type="email" placeholder="Enter Email ID" class="modal-input">
+
+    <div class="switch-login">
+      <a href="#">With Mobile</a>
+    </div>
+
+    <button class="otp-btn">
+      Get OTP →
+    </button>
+
+    <p class="terms">
+      By continuing I agree to The Dessert House’s
+      <strong>Terms and Conditions</strong> and
+      <strong>Privacy Policy</strong>.
+    </p>
+
+    <script>
+  function openModal() {
+    document.getElementById("loginModal").style.display = "flex";
+  }
+
+  function closeModal() {
+    document.getElementById("loginModal").style.display = "none";
+  }
+
+  // Close modal when clicking outside
+  window.onclick = function(event) {
+    const modal = document.getElementById("loginModal");
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  }
+</script>
+<button class="btn">Log In / Singn Up</button>
+</div>
+</header>
+
+<!--card section-->
+
+<section class="desserts-section">
+  <h2 class="section-title">Tart</h2>
+
+  <div class="desserts-grid">
+
+    <!-- Card -->
+    
+     <div class="dessert-card">
+      <div class="img-box">
+        <img src="Component 26.png" class="img-main" alt="">
+        <img src="Component 27.png" class="img-hover" alt="">
+      </div>
+
+      <h3>Banoffee High Tart</h3>
+      <p class="price">Rs. 150/-</p>
+      <a href="orderonline.html">
+      <button>Order Online</button></a>
+    </div>
+
+    <div class="dessert-card">
+      <div class="img-box">
+        <img src="Component 28.png" class="img-main" alt="">
+        <img src="Component 31.png" class="img-hover" alt="">
+      </div>
+
+      <h3>Lemon Tart</h3>
+      <p class="price">Rs. 150/-</p>
+      <a href="orderonline.html">
+      <button>Order Online</button></a>
+    </div>
+    
+    <div class="dessert-card">
+      <div class="img-box">
+        <img src="Component 29.png" class="img-main" alt="">
+        <img src="Component 30.png" class="img-hover" alt="">
+      </div>
+
+      <h3>Chocolate Tart</h3>
+      <p class="price">Rs. 150/-</p>
+      <a href="orderonline.html">
+      <button>Order Online</button></a>
+    </div>
+     <div class="dessert-card">
+      <div class="img-box">
+        <img src="Component 26.png" class="img-main" alt="">
+        <img src="Component 27.png" class="img-hover" alt="">
+      </div>
+
+      <h3>Banoffee High Tart</h3>
+      <p class="price">Rs. 150/-</p>
+      <a href="orderonline.html">
+      <button>Order Online</button></a>
+    </div>
+
+    <div class="dessert-card">
+      <div class="img-box">
+        <img src="Component 28.png" class="img-main" alt="">
+        <img src="Component 31.png" class="img-hover" alt="">
+      </div>
+
+      <h3>Lemon Tart</h3>
+      <p class="price">Rs. 150/-</p>
+      <a href="orderonline.html">
+      <button>Order Online</button></a>
+    </div>
+    
+    <div class="dessert-card">
+      <div class="img-box">
+        <img src="Component 29.png" class="img-main" alt="">
+        <img src="Component 30.png" class="img-hover" alt="">
+      </div>
+
+      <h3>Chocolate Tart</h3>
+      <p class="price">Rs. 150/-</p>
+      <a href="orderonline.html">
+      <button>Order Online</button></a>
+    </div>
+
+
+</div>
+</section>
+
+ <!--footer section-->
+<footer class="footer">
+<h1 class="footer-heading">Quick Links</h1>
+
+  <!-- Top Curve -->
+  <svg class="footer-wave" viewBox="0 0 1440 120" preserveAspectRatio="none">
+    <path
+      d="M0,80 
+         C120,20 240,20 360,80 
+         C480,140 600,140 720,80 
+         C840,20 960,20 1080,80 
+         C1200,140 1320,140 1440,80 
+         L1440,0 L0,0 Z"
+      fill="#fdecec"/>
+  </svg>
+
+  <!-- Footer Content -->
+
+   
+
+  <div class="footer-content">
+
+    
+    <div class="footer-col logo">
+      <img src="Group 8.png" alt="">
+      <h2>The Dessert House</h2>
+    </div>
+
+    <div class="footer-col">
+      <h3>About Us</h3>
+      <p>Desserts</p>
+      <p>Contact</p>
+      <p>Blogs</p>
+    </div>
+
+    <div class="footer-col">
+      <h3>FAQ</h3>
+      <p>Privacy Policy</p>
+      <p>Terms and Conditions</p>
+      <p>Refund Policy</p>
+    </div>
+
+    <div class="footer-col">
+      <p>📞 +91 987 654 3210</p>
+       <i class="fa-regular fa-envelope">Contact@thedesserthouse.in</i>
+
+      <div class="socials">
+        <i class="fa-brands fa-youtube"></i>
+     <i class="fa-brands fa-facebook-f"></i>
+      <i class="fa-brands fa-instagram"></i>
+      </div>
+    </div>
+  </div>
+
+
+<!--footer bottom-->
+
+<div class="footer-bottom">
+  <p class="footer-para">2024@thedesserthousein</p>
+</div>
+</footer>
+ 
+
+</body>
+</html>
